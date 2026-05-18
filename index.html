@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SAIE 2026 — Team Hackathon Playbook</title>
-<meta name="description" content="Jetson Nano · Max FPS · Max FPS/Watt — Team handbook, ALPR research and 4-camera deep dive for the SAIE 2026 hackathon." />
+<title>SAIE 2026 — Team Playbook</title>
+<meta name="description" content="The four things our team must know: hardware ceiling, FPS levers, ALPR leaderboard, 4-camera trap. Everything else is one click away." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,8 +27,6 @@
     --grad-1:linear-gradient(135deg,#7c5cff 0%,#22d3ee 100%);
     --grad-2:linear-gradient(135deg,#22e0a1 0%,#22d3ee 100%);
     --grad-3:linear-gradient(135deg,#ff5c7a 0%,#f5b14c 100%);
-    --grad-text:linear-gradient(135deg,#fff 0%,#a0a8cf 100%);
-    --card-glow:0 1px 0 rgba(255,255,255,0.04) inset, 0 0 0 1px rgba(255,255,255,0.03);
     --shadow-lg:0 30px 60px -20px rgba(0,0,0,0.6), 0 18px 36px -18px rgba(124,92,255,0.18);
   }
 
@@ -47,22 +45,14 @@
   }
   ::selection{background:rgba(124,92,255,0.35); color:#fff}
 
-  /* === Ambient glow === */
-  .ambient{
-    position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden;
-  }
-  .ambient::before, .ambient::after{
+  /* Ambient */
+  .ambient{position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden}
+  .ambient::before,.ambient::after{
     content:''; position:absolute; border-radius:50%;
     filter:blur(120px); opacity:.45;
   }
-  .ambient::before{
-    width:600px; height:600px; background:#7c5cff;
-    top:-150px; left:-150px;
-  }
-  .ambient::after{
-    width:550px; height:550px; background:#22d3ee;
-    top:30%; right:-200px; opacity:.30;
-  }
+  .ambient::before{width:600px; height:600px; background:#7c5cff; top:-150px; left:-150px}
+  .ambient::after{width:550px; height:550px; background:#22d3ee; top:30%; right:-200px; opacity:.30}
   .grid-bg{
     position:fixed; inset:0; z-index:-1; pointer-events:none;
     background-image:
@@ -72,7 +62,7 @@
     mask-image:radial-gradient(ellipse at top, #000 0%, transparent 70%);
   }
 
-  /* === Nav === */
+  /* Nav */
   nav.top{
     position:fixed; top:0; left:0; right:0; z-index:50;
     backdrop-filter:saturate(180%) blur(18px);
@@ -94,9 +84,7 @@
     background:var(--grad-1);
     box-shadow:0 0 18px rgba(124,92,255,0.7);
   }
-  nav .links{
-    display:flex; gap:6px; margin-left:auto; flex-wrap:wrap;
-  }
+  nav .links{display:flex; gap:6px; margin-left:auto; flex-wrap:wrap}
   nav .links a{
     color:var(--text-dim); text-decoration:none;
     padding:7px 12px; border-radius:8px;
@@ -110,12 +98,11 @@
   }
   nav .cta:hover{filter:brightness(1.1)}
 
-  /* === Layout === */
   .wrap{max-width:1200px; margin:0 auto; padding:0 28px}
   section{padding:90px 0 30px; scroll-margin-top:70px}
   section.hero{padding-top:140px}
 
-  /* === Hero === */
+  /* Hero */
   .hero h1{
     font-size:clamp(40px,7vw,84px);
     font-weight:800;
@@ -129,9 +116,7 @@
   }
   .hero h1 .accent{
     background:var(--grad-1);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
   }
   .hero .tag{
     display:inline-flex; align-items:center; gap:8px;
@@ -147,15 +132,10 @@
     background:var(--accent); box-shadow:0 0 8px var(--accent);
     animation:pulse 2s infinite;
   }
-  @keyframes pulse{
-    0%,100%{opacity:1; transform:scale(1)}
-    50%{opacity:.6; transform:scale(1.4)}
-  }
+  @keyframes pulse{0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.6; transform:scale(1.4)}}
   .hero p.lead{
     font-size:clamp(16px,2vw,20px);
-    color:var(--text-dim);
-    max-width:720px;
-    margin:0 0 36px;
+    color:var(--text-dim); max-width:760px; margin:0 0 36px;
   }
   .hero .meta-row{
     display:flex; gap:24px; flex-wrap:wrap;
@@ -163,65 +143,40 @@
   }
   .hero .meta-row span strong{color:var(--text); font-weight:600}
 
-  /* === Headline number panels === */
   .stat-grid{
     display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
     gap:14px; margin-top:48px;
   }
   .stat{
-    padding:24px;
-    border-radius:18px;
+    padding:24px; border-radius:18px;
     background:linear-gradient(180deg,rgba(255,255,255,0.04) 0%,rgba(255,255,255,0.01) 100%);
     border:1px solid var(--border);
-    transition:all .25s ease;
-    position:relative; overflow:hidden;
+    transition:all .25s ease; position:relative; overflow:hidden;
   }
-  .stat:hover{
-    transform:translateY(-3px);
-    border-color:var(--border-strong);
-    box-shadow:var(--shadow-lg);
-  }
-  .stat::before{
-    content:''; position:absolute; top:0; left:0; right:0; height:2px;
-    background:var(--grad-1); opacity:.6;
-  }
+  .stat:hover{transform:translateY(-3px); border-color:var(--border-strong); box-shadow:var(--shadow-lg)}
+  .stat::before{content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--grad-1); opacity:.6}
   .stat .num{
     font-size:32px; font-weight:700; letter-spacing:-.03em;
     background:var(--grad-1);
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
-  .stat .label{
-    font-size:12px; color:var(--text-mute);
-    text-transform:uppercase; letter-spacing:.08em;
-    margin-top:4px; font-weight:500;
-  }
+  .stat .label{font-size:12px; color:var(--text-mute); text-transform:uppercase; letter-spacing:.08em; margin-top:4px; font-weight:500}
   .stat .sub{font-size:13px; color:var(--text-dim); margin-top:8px}
 
-  /* === Section heading === */
+  /* Section heading */
   h2.section-title{
     font-size:clamp(28px,4vw,44px);
-    font-weight:700;
-    letter-spacing:-0.03em;
-    margin:0 0 10px;
-    line-height:1.1;
+    font-weight:700; letter-spacing:-0.03em; margin:0 0 10px; line-height:1.1;
   }
-  h2.section-title .num{
-    color:var(--text-mute); font-weight:500;
-    margin-right:14px; font-variant-numeric:tabular-nums;
-  }
-  .section-sub{
-    color:var(--text-dim); font-size:15px;
-    margin:0 0 36px; max-width:760px;
-  }
+  h2.section-title .num{color:var(--text-mute); font-weight:500; margin-right:14px; font-variant-numeric:tabular-nums}
+  .section-sub{color:var(--text-dim); font-size:15px; margin:0 0 36px; max-width:760px}
 
-  /* === Card === */
+  /* Card */
   .card{
     background:linear-gradient(180deg,rgba(20,22,34,0.7) 0%,rgba(15,17,28,0.7) 100%);
-    border:1px solid var(--border);
-    border-radius:18px;
+    border:1px solid var(--border); border-radius:18px;
     padding:28px;
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
     margin-bottom:18px;
   }
   .card h3{margin:0 0 12px; font-size:20px; letter-spacing:-.02em; font-weight:600}
@@ -234,64 +189,36 @@
   .badge.tier-a{background:rgba(34,211,238,0.12); color:#7adfff; border:1px solid rgba(34,211,238,0.28)}
   .badge.tier-b{background:rgba(245,177,76,0.12); color:#ffcf85; border:1px solid rgba(245,177,76,0.28)}
   .badge.tier-c{background:rgba(160,170,200,0.10); color:#c5cde0; border:1px solid rgba(160,170,200,0.25)}
-  .badge.tier-d{background:rgba(124,92,255,0.12); color:#b9a7ff; border:1px solid rgba(124,92,255,0.28)}
   .badge.bad{background:rgba(255,92,122,0.10); color:#ff97aa; border:1px solid rgba(255,92,122,0.25)}
 
-  /* === Code === */
-  pre, code{font-family:'JetBrains Mono','Menlo','Consolas',monospace}
+  pre,code{font-family:'JetBrains Mono','Menlo','Consolas',monospace}
   pre{
-    background:#070811;
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:18px 20px;
-    overflow-x:auto;
-    font-size:13px;
-    line-height:1.65;
-    color:#cfd3e6;
-    margin:14px 0;
-    position:relative;
+    background:#070811; border:1px solid var(--border); border-radius:12px;
+    padding:18px 20px; overflow-x:auto;
+    font-size:13px; line-height:1.65; color:#cfd3e6;
+    margin:14px 0; position:relative;
   }
-  pre::before{
-    content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
-    background:var(--grad-1); border-radius:3px 0 0 3px; opacity:.5;
-  }
+  pre::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--grad-1); border-radius:3px 0 0 3px; opacity:.5}
   code{
     background:rgba(124,92,255,0.10);
     border:1px solid rgba(124,92,255,0.20);
     color:#c8b9ff;
-    padding:1px 6px; border-radius:5px;
-    font-size:.88em;
+    padding:1px 6px; border-radius:5px; font-size:.88em;
   }
   pre code{background:none; border:none; padding:0; color:inherit; font-size:13px}
   .tok-kw{color:#ff6e9f}
-  .tok-str{color:#a8e87a}
   .tok-num{color:#f5b14c}
   .tok-com{color:#5a607a; font-style:italic}
-  .tok-fn{color:#7adfff}
 
-  /* === Tables === */
+  /* Tables */
   .table-wrap{overflow-x:auto; border-radius:14px; border:1px solid var(--border); margin:8px 0 20px}
-  table{
-    width:100%; border-collapse:collapse;
-    font-size:14px;
-  }
+  table{width:100%; border-collapse:collapse; font-size:14px}
   th{
-    text-align:left;
-    background:var(--bg-2);
-    color:var(--text-dim);
-    font-weight:500;
-    padding:14px 16px;
-    border-bottom:1px solid var(--border);
-    text-transform:uppercase;
-    font-size:11px;
-    letter-spacing:.08em;
-    white-space:nowrap;
+    text-align:left; background:var(--bg-2); color:var(--text-dim);
+    font-weight:500; padding:14px 16px; border-bottom:1px solid var(--border);
+    text-transform:uppercase; font-size:11px; letter-spacing:.08em; white-space:nowrap;
   }
-  td{
-    padding:13px 16px;
-    border-bottom:1px solid var(--border);
-    color:var(--text);
-  }
+  td{padding:13px 16px; border-bottom:1px solid var(--border); color:var(--text)}
   tr:last-child td{border-bottom:none}
   tr:hover td{background:rgba(124,92,255,0.04)}
   td .num-cell{font-family:'JetBrains Mono',monospace; font-weight:500}
@@ -300,33 +227,25 @@
   .warn{color:var(--accent-warn); font-weight:600}
   .star{color:var(--accent-2)}
 
-  /* === Lists === */
   ul.clean{list-style:none; padding:0; margin:0}
   ul.clean li{
     padding:10px 0 10px 28px; position:relative;
-    border-bottom:1px dashed var(--border);
-    color:var(--text-dim);
+    border-bottom:1px dashed var(--border); color:var(--text-dim);
   }
   ul.clean li:last-child{border-bottom:none}
-  ul.clean li::before{
-    content:'▸'; position:absolute; left:8px; top:10px;
-    color:var(--accent); font-size:12px;
-  }
+  ul.clean li::before{content:'▸'; position:absolute; left:8px; top:10px; color:var(--accent); font-size:12px}
   ul.clean li strong{color:var(--text)}
   ul.check li::before{content:'✓'; color:var(--accent-3)}
   ul.cross li::before{content:'✗'; color:var(--accent-bad)}
 
-  /* === Grid layouts === */
   .col-2{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px}
   .col-3{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px}
 
-  /* === Callout === */
   .callout{
     border-radius:14px; padding:18px 22px; margin:14px 0;
     border-left:3px solid var(--accent);
     background:rgba(124,92,255,0.06);
-    color:var(--text-dim);
-    font-size:14px;
+    color:var(--text-dim); font-size:14px;
   }
   .callout strong{color:#fff}
   .callout.warn{border-color:var(--accent-warn); background:rgba(245,177,76,0.06)}
@@ -341,95 +260,42 @@
   .callout.good .label{color:var(--accent-3)}
   .callout:not(.warn):not(.bad):not(.good) .label{color:#b9a7ff}
 
-  /* === Pipeline diagram === */
-  .pipeline{
-    display:flex; flex-direction:column; gap:6px;
-    font-family:'JetBrains Mono',monospace; font-size:13px;
-    background:#070811; border:1px solid var(--border);
-    border-radius:14px; padding:20px; margin:12px 0;
-  }
-  .pipeline .step{
-    padding:10px 14px; border-radius:8px;
-    background:rgba(124,92,255,0.08);
-    border:1px solid rgba(124,92,255,0.25);
-    color:#cfc4ff;
-  }
-  .pipeline .step strong{color:#fff}
-  .pipeline .step .note{color:var(--text-mute); font-size:11px; margin-left:8px}
-  .pipeline .arrow{
-    text-align:center; color:var(--text-mute); font-size:14px;
-    padding:2px 0;
-  }
-
-  /* === Path cards === */
-  .paths{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px}
-  .path{
-    padding:22px; border-radius:16px;
+  /* Doc link cards */
+  .doc-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-top:8px}
+  .doc-card{
+    display:block; text-decoration:none; color:inherit;
+    padding:22px 22px 20px;
     background:linear-gradient(180deg,rgba(20,22,34,0.7),rgba(12,14,24,0.7));
-    border:1px solid var(--border); position:relative; overflow:hidden;
-    transition:all .25s ease;
+    border:1px solid var(--border); border-radius:16px;
+    transition:all .2s ease; position:relative; overflow:hidden;
   }
-  .path:hover{transform:translateY(-3px); border-color:var(--border-strong)}
-  .path::after{
-    content:''; position:absolute; top:0; left:0; right:0; height:3px;
-    background:var(--grad-1);
+  .doc-card:hover{transform:translateY(-3px); border-color:var(--border-strong); box-shadow:var(--shadow-lg)}
+  .doc-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:var(--grad-1); opacity:.7;
   }
-  .path.b::after{background:var(--grad-2)}
-  .path.c::after{background:var(--grad-3)}
-  .path .letter{
-    font-size:48px; font-weight:700; letter-spacing:-.04em; line-height:1;
-    background:var(--grad-1); -webkit-background-clip:text; background-clip:text; color:transparent;
-    margin-bottom:6px;
+  .doc-card .kind{
+    font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent-2); font-weight:600; margin-bottom:8px;
   }
-  .path.b .letter{background:var(--grad-2); -webkit-background-clip:text; background-clip:text; color:transparent}
-  .path.c .letter{background:var(--grad-3); -webkit-background-clip:text; background-clip:text; color:transparent}
-  .path h4{margin:0 0 8px; font-size:17px}
-  .path .fps{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent-2); margin:8px 0 4px}
-  .path .eff{font-size:12px; color:var(--text-mute); margin-bottom:10px}
-  .path p{margin:0; color:var(--text-dim); font-size:14px}
+  .doc-card h4{margin:0 0 8px; font-size:17px; font-weight:600; letter-spacing:-.01em}
+  .doc-card p{margin:0; color:var(--text-dim); font-size:13px; line-height:1.55}
+  .doc-card .open{
+    margin-top:14px; font-size:13px; color:var(--accent);
+    font-weight:500; display:inline-flex; align-items:center; gap:6px;
+  }
+  .doc-card:hover .open{color:#fff}
 
-  /* === Checklist === */
-  .checklist{
-    border:1px solid var(--border); border-radius:14px;
-    padding:18px 22px; background:rgba(20,22,34,0.5);
-  }
-  .checklist label{
-    display:flex; align-items:flex-start; gap:12px;
-    padding:8px 0; cursor:pointer; color:var(--text-dim);
-    font-size:14px;
-    transition:color .15s;
-  }
-  .checklist label:hover{color:var(--text)}
-  .checklist input[type=checkbox]{
-    appearance:none; -webkit-appearance:none;
-    width:18px; height:18px; border-radius:5px;
-    border:1.5px solid var(--border-strong);
-    background:var(--bg-2);
-    cursor:pointer; flex-shrink:0; margin-top:2px;
-    transition:all .15s;
-    position:relative;
-  }
-  .checklist input[type=checkbox]:checked{
-    background:var(--accent); border-color:var(--accent);
-  }
-  .checklist input[type=checkbox]:checked::after{
-    content:'✓'; color:#fff; font-size:12px; font-weight:700;
-    position:absolute; top:-1px; left:3px;
-  }
-  .checklist input[type=checkbox]:checked + span{
-    text-decoration:line-through; color:var(--text-mute);
-  }
+  a.anchor{color:var(--accent-2); text-decoration:none; font-weight:500; transition:color .15s}
+  a.anchor:hover{color:var(--accent); text-decoration:underline}
 
-  /* === Footer === */
   footer{
     padding:60px 0 80px; margin-top:40px;
     border-top:1px solid var(--border);
-    text-align:center;
-    color:var(--text-mute); font-size:13px;
+    text-align:center; color:var(--text-mute); font-size:13px;
   }
   footer strong{color:var(--text-dim)}
 
-  /* === Mobile === */
   @media (max-width:768px){
     nav .row{padding:12px 16px}
     nav .links{display:none}
@@ -440,14 +306,6 @@
     pre{font-size:12px}
   }
 
-  /* === Anchor scroll === */
-  a.anchor{
-    color:var(--accent-2); text-decoration:none; font-weight:500;
-    transition:color .15s;
-  }
-  a.anchor:hover{color:var(--accent); text-decoration:underline}
-
-  /* Reveal on scroll */
   .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease}
   .reveal.in{opacity:1; transform:translateY(0)}
 </style>
@@ -459,29 +317,26 @@
 
 <nav class="top">
   <div class="row">
-    <div class="brand"><span class="dot"></span> SAIE 2026 · Team Handbook</div>
+    <div class="brand"><span class="dot"></span> SAIE 2026 · Team Playbook</div>
     <div class="links">
       <a href="#tldr">TL;DR</a>
-      <a href="#hardware">Hardware</a>
-      <a href="#plan">5-Day Plan</a>
       <a href="#tiers">Tier S→D</a>
       <a href="#alpr">ALPR</a>
       <a href="#fourcam">4-Camera</a>
       <a href="#dont">Don't</a>
-      <a href="#pitch">Pitch</a>
-      <a href="#refs" class="cta">References</a>
+      <a href="#docs" class="cta">Full research</a>
     </div>
   </div>
 </nav>
 
 <section class="hero wrap">
-  <span class="tag">Compiled 2026-05-18 · Every claim sourced</span>
-  <h1>Jetson Nano,<br/>maxed out for <span class="accent">FPS & FPS / Watt</span>.</h1>
-  <p class="lead">Everything our team needs to know — and exactly what we need to do — to win the SAIE 2026 hackathon. Three deep-research dossiers, one handbook, fully searchable.</p>
+  <span class="tag">Compiled 2026-05-19 · Every claim sourced</span>
+  <h1>The four things<br/>that <span class="accent">actually win</span>.</h1>
+  <p class="lead">Hardware ceiling. FPS levers. ALPR leaderboard. The 4-camera trap. Everything else lives in the deep-research markdowns — <a class="anchor" href="#docs">linked at the bottom</a>.</p>
   <div class="meta-row">
-    <span>Target board <strong>Classic Jetson Nano · Tegra X1 · Maxwell</strong></span>
+    <span>Target <strong>Jetson Nano · Tegra X1 · Maxwell</strong></span>
     <span>Goal <strong>&gt; 4 FPS / W</strong></span>
-    <span>Stretch <strong>70–100 FPS single cam · 60–100 aggregate at 4 cams</strong></span>
+    <span>Stretch <strong>70–100 FPS single · 60–100 aggregate at 4 cams</strong></span>
   </div>
 
   <div class="stat-grid">
@@ -511,13 +366,13 @@
 <!-- ============================ TL;DR ============================ -->
 <section id="tldr">
   <div class="wrap">
-    <h2 class="section-title"><span class="num">00</span>TL;DR · the 2-minute briefing</h2>
-    <p class="section-sub">If you only read one section, read this. Then forward the link to the rest of the team.</p>
+    <h2 class="section-title"><span class="num">00</span>TL;DR — the only briefing that matters</h2>
+    <p class="section-sub">If you read one section, read this. Forward the link.</p>
 
     <div class="col-2">
       <div class="card">
         <h3>Mission</h3>
-        <p>Maximize <strong>FPS</strong> and <strong>FPS / Watt</strong> on a classic Jetson Nano. Probably ALPR. Possibly 4 cameras.</p>
+        <p>Maximize <strong>FPS</strong> and <strong>FPS / Watt</strong> on classic Jetson Nano. Probably ALPR. Possibly 4 cameras.</p>
         <p style="margin-top:14px"><strong>Competitive thresholds</strong></p>
         <ul class="clean">
           <li><strong>4–6 FPS / W</strong> — competitive</li>
@@ -532,7 +387,7 @@
           <li><strong class="good">Tier S — mandatory, free FPS:</strong> FP16 TensorRT · MAXN · jetson_clocks · kill GUI · 8 GB swap · active fan</li>
           <li><strong class="star">Tier A — huge FPS, near-zero Watt:</strong> DeepStream <code>interval=2</code> · NVMM zero-copy · YOLO26n NMS-free · VIC offload · <code>nvdsosd</code></li>
           <li><strong class="warn">Tier B — training cost only:</strong> 50% structured pruning · CWD distillation</li>
-          <li><strong class="bad">Skip on classic Nano:</strong> INT8, VLMs, transformer OCR, Tesseract/EasyOCR, loss-fn ablation</li>
+          <li><strong class="bad">Skip on classic Nano:</strong> INT8 · VLMs · transformer OCR · Tesseract/EasyOCR · loss-fn ablation</li>
         </ul>
       </div>
     </div>
@@ -556,138 +411,20 @@
       NVIDIA's official LPR cascade = <strong>0.92 FPS / W</strong>. Light-Edge 2025 paper INT8 ALPR = <strong>2.96 FPS / W</strong>. <strong>Our aim: &gt; 4 FPS / W.</strong>
     </div>
 
-    <div class="callout warn">
-      <span class="label">If hackathon provides 4 cameras (jump to §4-cam)</span>
-      Realistic target <strong>15–25 FPS per camera (60–100 FPS aggregate)</strong>. <strong>#1 gotcha:</strong> TRT engine MUST be built with <code>batch=4</code>. Default <code>batch=1</code> → cameras 2–4 stall to 5 FPS. <em>Verified on NVIDIA Dev Forum 2025-04-10.</em>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ HARDWARE ============================ -->
-<section id="hardware">
-  <div class="wrap">
-    <h2 class="section-title"><span class="num">01</span>Hardware reality · read once, never forget</h2>
-    <p class="section-sub">The classic Jetson Nano was released in 2019. We're squeezing 2026 vision pipelines onto a 7-year-old Maxwell GPU. Half the optimization fights are about respecting the hardware budget below.</p>
-
+    <h3 style="margin:32px 0 14px; font-weight:600">Hardware budget — read once, never forget</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Spec</th><th>Value</th><th>Implication</th></tr></thead>
         <tbody>
           <tr><td>GPU</td><td>128-core Maxwell @ 921 MHz</td><td>FP16 only, no Tensor Cores</td></tr>
           <tr><td>FP16 throughput</td><td class="num-cell">472 GFLOPS</td><td>Your hard ceiling for inference</td></tr>
-          <tr><td>Memory</td><td>4 GB LPDDR4 @ 1600 MHz</td><td>Shared with OS + GUI</td></tr>
           <tr><td>Memory bandwidth</td><td class="num-cell warn">25.6 GB/s</td><td><strong>The real bottleneck</strong> — minimize CPU↔GPU copies</td></tr>
-          <tr><td>INT8 hardware</td><td class="bad">NONE</td><td>Force FP16. INT8 falls back to software, runs slower, costs mAP.</td></tr>
+          <tr><td>RAM</td><td>4 GB LPDDR4 @ 1600 MHz</td><td>Shared with OS + GUI — kill GUI</td></tr>
+          <tr><td>INT8 hardware</td><td class="bad">NONE</td><td>FP16 only. INT8 falls back to software, loses FPS & mAP.</td></tr>
           <tr><td>CPU</td><td>4× ARM Cortex-A57 @ 1.43 GHz</td><td>NMS post-processing runs here — avoid it</td></tr>
-          <tr><td>Power modes</td><td>5 W / 10 W (MAXN)</td><td>Use MAXN for max FPS</td></tr>
-          <tr><td>Storage</td><td>microSD or 16 GB eMMC</td><td>Slow IOPS — never save video during demo</td></tr>
+          <tr><td>Power</td><td>5 W / 10 W (MAXN)</td><td>Use MAXN for max FPS</td></tr>
         </tbody>
       </table>
-    </div>
-
-    <div class="col-2">
-      <div class="card">
-        <h3>If we get Orin Nano instead</h3>
-        <ul class="clean">
-          <li>Ampere GPU with native INT8 (quantization works!)</li>
-          <li>JetPack 5 / 6 (CUDA 11.4 / 12.2)</li>
-          <li>Can run small VLMs (SmolVLM, Moondream2)</li>
-          <li>Most of this handbook still applies — <code>int8=True</code> becomes viable</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>JetPack lifecycle</h3>
-        <ul class="clean">
-          <li><strong>JetPack 4 is EOL</strong> as of Nov 2024. Final release: JP 4.6.6 with CUDA 10.2</li>
-          <li>Classic Nano is locked to JP4 — no JP5/JP6 path</li>
-          <li>Jetson Nano module commercial availability: ends <strong>January 2027</strong></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ 5-DAY PLAN ============================ -->
-<section id="plan">
-  <div class="wrap">
-    <h2 class="section-title"><span class="num">02</span>The 5-day plan</h2>
-    <p class="section-sub">Day 0 setup → Day 1 train → Day 2 deploy → Day 3 demo. If we're losing time, ship the safe path and call it done.</p>
-
-    <div class="card">
-      <h3>Day 0 · Setup <span class="badge tier-s">required</span></h3>
-
-      <h4 style="margin:18px 0 8px; color:var(--text-dim); font-size:13px; text-transform:uppercase; letter-spacing:.08em">Pre-launch (run as root, every boot)</h4>
-<pre><code><span class="tok-kw">sudo</span> systemctl isolate multi-user.target     <span class="tok-com"># kill GNOME, save 800 MB RAM</span>
-<span class="tok-kw">sudo</span> nvpmodel -m <span class="tok-num">0</span>                           <span class="tok-com"># MAXN power mode (10 W)</span>
-<span class="tok-kw">sudo</span> jetson_clocks                           <span class="tok-com"># lock clocks, fan to 100%</span>
-<span class="tok-kw">sudo</span> sysctl -w vm.drop_caches=<span class="tok-num">3</span>              <span class="tok-com"># free page cache</span></code></pre>
-
-      <h4 style="margin:18px 0 8px; color:var(--text-dim); font-size:13px; text-transform:uppercase; letter-spacing:.08em">8 GB swap (one-time, required for TRT export)</h4>
-<pre><code><span class="tok-kw">sudo</span> fallocate -l <span class="tok-num">8G</span> /swapfile
-<span class="tok-kw">sudo</span> chmod 600 /swapfile
-<span class="tok-kw">sudo</span> mkswap /swapfile && <span class="tok-kw">sudo</span> swapon /swapfile</code></pre>
-
-      <h4 style="margin:18px 0 8px; color:var(--text-dim); font-size:13px; text-transform:uppercase; letter-spacing:.08em">TRT export (FP16, with OOM protection)</h4>
-<pre><code><span class="tok-kw">from</span> ultralytics <span class="tok-kw">import</span> YOLO
-<span class="tok-com"># Single camera:</span>
-YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-str">'engine'</span>, half=<span class="tok-kw">True</span>, imgsz=<span class="tok-num">416</span>, workspace=<span class="tok-num">1</span>)
-<span class="tok-com"># 4 cameras (batched inference — MANDATORY for multi-camera):</span>
-YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-str">'engine'</span>, half=<span class="tok-kw">True</span>, imgsz=<span class="tok-num">416</span>, batch=<span class="tok-num">4</span>, workspace=<span class="tok-num">1</span>)</code></pre>
-
-      <h4 style="margin:18px 0 8px; color:var(--text-dim); font-size:13px; text-transform:uppercase; letter-spacing:.08em">Day-0 checklist</h4>
-      <div class="checklist">
-        <label><input type="checkbox"/><span>Fan physically spinning, <code>jetson_clocks</code> works</span></label>
-        <label><input type="checkbox"/><span>JetPack version confirmed via <code>cat /etc/nv_tegra_release</code></span></label>
-        <label><input type="checkbox"/><span>Docker containers pulled (<code>l4t-ml:r32.7.1-py3</code>, <code>deepstream-l4t:6.0.1</code>)</span></label>
-        <label><input type="checkbox"/><span>8 GB swap created</span></label>
-        <label><input type="checkbox"/><span><code>libnvdsinfer_custom_impl_Yolo.so</code> built from DeepStream-Yolo</span></label>
-        <label><input type="checkbox"/><span><code>jetson-stats</code> installed (<code>sudo -H pip install -U jetson-stats</code>)</span></label>
-        <label><input type="checkbox"/><span>Support repos cloned (VainF/Torch-Pruning, danielsyahputra/yolo-distiller, marcoslucianops/DeepStream-Yolo)</span></label>
-      </div>
-    </div>
-
-    <div class="col-2">
-      <div class="card">
-        <h3>Day 1 · Train</h3>
-        <ul class="clean">
-          <li><strong>Hour 1–2 — Baseline:</strong> train YOLO26n + YOLO11n @ 20 epochs each. Export to FP16 TRT. Measure FPS. Pick the winner.</li>
-          <li><strong>Hour 3–5 — Teacher (Colab):</strong> train YOLO11m on same dataset to max accuracy. This is the CWD teacher.</li>
-          <li><strong>Hour 5–7 — Pruning:</strong> <a class="anchor" href="https://github.com/VainF/Torch-Pruning" target="_blank">VainF / Torch-Pruning</a> with DepGraph + GroupNormPruner. Replace <code>C2f</code> with <code>C2f_v2</code> first. Use geometric ratio over 16 steps.</li>
-          <li><strong>Hour 7–9 — Distillation:</strong> CWD on intermediate <code>C2f</code> feature maps via <a class="anchor" href="https://github.com/danielsyahputra/yolo-distiller" target="_blank">yolo-distiller</a>. Recovers most pruning accuracy loss.</li>
-          <li><strong>Augmentation:</strong> add motion blur + low-light + weather corruption via Albumentations. Skip cross-region datasets (training-only cost).</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Day 2 · Deploy</h3>
-        <ul class="clean">
-          <li>Export pruned + distilled model to TRT FP16, <code>imgsz=416</code>, <code>workspace=1</code> (mandatory to avoid OOM)</li>
-          <li>Build DeepStream pipeline (see below). Stick to NVMM zero-copy from camera through OSD.</li>
-          <li>Validate FPS with <code>jtop</code> in a second terminal. GPU% high, CPU% low = pipeline working.</li>
-          <li>Fallback if DeepStream breaks: Python producer–consumer threading (+30% over single-threaded).</li>
-        </ul>
-        <div class="callout bad" style="margin-top:14px">
-          <span class="label">OOM trap</span>
-          TRT tactic profiling requests 1 GB+ chunks. On 4 GB shared RAM it kills the process. Fix sequence: kill GUI → <code>workspace=1</code> → 8 GB swap active.
-        </div>
-      </div>
-    </div>
-
-    <h3 style="margin:32px 0 12px; font-weight:600">DeepStream pipeline of choice</h3>
-    <div class="pipeline">
-      <div class="step"><strong>CSI / RTSP camera</strong> <span class="note">nvarguscamerasrc / uridecodebin</span></div>
-      <div class="arrow">↓ NVMM</div>
-      <div class="step"><strong>nvstreammux</strong> <span class="note">batch=N · nvbuf-memory-type=0 · live-source=1</span></div>
-      <div class="arrow">↓ NVMM</div>
-      <div class="step"><strong>nvvideoconvert</strong> <span class="note">compute-hw=2 → VIC offload</span></div>
-      <div class="arrow">↓ NVMM</div>
-      <div class="step"><strong>nvinfer (PGIE)</strong> <span class="note">your .engine FP16 · interval=2</span></div>
-      <div class="arrow">↓</div>
-      <div class="step"><strong>nvtracker</strong> <span class="note">NvDCF — interpolates frames 2, 3, 5, 6, …</span></div>
-      <div class="arrow">↓</div>
-      <div class="step"><strong>nvdsosd</strong> <span class="note">GPU-drawn boxes — never cv2.rectangle</span></div>
-      <div class="arrow">↓</div>
-      <div class="step"><strong>nveglglessink / tiled-display</strong> <span class="note">HDMI via NVMM</span></div>
     </div>
   </div>
 </section>
@@ -695,20 +432,20 @@ YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-s
 <!-- ============================ TIERS ============================ -->
 <section id="tiers">
   <div class="wrap">
-    <h2 class="section-title"><span class="num">03</span>FPS / FPS-per-Watt master ranking</h2>
-    <p class="section-sub">Every technique scored. Apply in order. Copy this table into the pitch deck verbatim.</p>
+    <h2 class="section-title"><span class="num">01</span>FPS / FPS-per-Watt master ranking</h2>
+    <p class="section-sub">Every technique scored. Apply in order. This is the actionable scoreboard — copy verbatim into the pitch deck.</p>
 
     <div class="card">
       <h3>Tier S <span class="badge tier-s">mandatory · free FPS</span></h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>#</th><th>Technique</th><th>FPS gain</th><th>Watt cost</th></tr></thead>
+          <thead><tr><th>#</th><th>Technique</th><th>FPS gain</th><th>Watt cost</th><th>Source</th></tr></thead>
           <tbody>
-            <tr><td>S1</td><td>TensorRT FP16 export</td><td class="good num-cell">+160% (26→68)</td><td class="num-cell">0 W</td></tr>
-            <tr><td>S2</td><td>MAXN mode (<code>nvpmodel -m 0</code>)</td><td>Required to hit spec</td><td class="num-cell">+5 W</td></tr>
-            <tr><td>S3</td><td>Lock clocks (<code>jetson_clocks</code>)</td><td class="good num-cell">+5–10% sustained</td><td class="num-cell">0 W</td></tr>
-            <tr><td>S4</td><td>Active cooling fan</td><td>Prevents 50% throttle</td><td class="num-cell">+0.5 W</td></tr>
-            <tr><td>S5</td><td><code>workspace=1</code> + GUI killed</td><td>Makes export succeed</td><td class="num-cell good">−0.8 W</td></tr>
+            <tr><td>S1</td><td>TensorRT FP16 export</td><td class="good num-cell">+160% (26→68)</td><td class="num-cell">0 W</td><td><a class="anchor" href="https://arxiv.org/abs/2509.12918" target="_blank">arXiv:2509.12918</a></td></tr>
+            <tr><td>S2</td><td>MAXN mode (<code>nvpmodel -m 0</code>)</td><td>Required to hit spec</td><td class="num-cell">+5 W</td><td>NVIDIA</td></tr>
+            <tr><td>S3</td><td>Lock clocks (<code>jetson_clocks</code>)</td><td class="good num-cell">+5–10% sustained</td><td class="num-cell">0 W</td><td>NVIDIA</td></tr>
+            <tr><td>S4</td><td>Active cooling fan</td><td>Prevents 50% throttle</td><td class="num-cell">+0.5 W</td><td>NVIDIA</td></tr>
+            <tr><td>S5</td><td><code>workspace=1</code> + GUI killed</td><td>Makes export succeed</td><td class="num-cell good">−0.8 W</td><td><a class="anchor" href="https://github.com/ultralytics/ultralytics/issues/14751" target="_blank">Ultralytics #14751</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -718,15 +455,15 @@ YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-s
       <h3>Tier A <span class="badge tier-a">high ROI · near-zero Watt</span></h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>#</th><th>Technique</th><th>FPS gain</th><th>Watt cost</th></tr></thead>
+          <thead><tr><th>#</th><th>Technique</th><th>FPS gain</th><th>Watt cost</th><th>Why it works</th></tr></thead>
           <tbody>
-            <tr><td>A1</td><td>DeepStream <code>interval=2</code> + NvDCF</td><td class="good num-cell">+100 – 200%</td><td class="num-cell good">−1 to −2 W</td></tr>
-            <tr><td>A2</td><td>NVMM zero-copy (<code>nvbuf-memory-type=0</code>)</td><td class="good num-cell">+20–50%</td><td class="num-cell good">−0.5 W</td></tr>
-            <tr><td>A3</td><td>YOLO26n NMS-free head</td><td class="good num-cell">+43% CPU-side</td><td class="num-cell">0 W</td></tr>
-            <tr><td>A4</td><td>Anchor-free architecture</td><td class="good num-cell">+49% vs anchor-based</td><td class="num-cell">0 W</td></tr>
-            <tr><td>A5</td><td>VIC offload (<code>compute-hw=2</code>)</td><td class="num-cell">+10–15%</td><td class="num-cell good">−1 W</td></tr>
-            <tr><td>A6</td><td>CSI capture (<code>nvarguscamerasrc</code>)</td><td class="num-cell">+5–10%</td><td class="num-cell good">−0.5 W</td></tr>
-            <tr><td>A7</td><td>Hardware OSD (<code>nvdsosd</code>)</td><td class="num-cell">+5–10%</td><td class="num-cell good">−0.5 W</td></tr>
+            <tr><td>A1</td><td>DeepStream <code>interval=2</code> + NvDCF</td><td class="good num-cell">+100 – 200%</td><td class="num-cell good">−1 to −2 W</td><td>Tracker interpolates skipped frames; inference load drops, output FPS preserved</td></tr>
+            <tr><td>A2</td><td>NVMM zero-copy (<code>nvbuf-memory-type=0</code>)</td><td class="good num-cell">+20–50%</td><td class="num-cell good">−0.5 W</td><td>Never leaves GPU memory — saves the 25.6 GB/s bandwidth budget</td></tr>
+            <tr><td>A3</td><td>YOLO26n NMS-free head</td><td class="good num-cell">+43% CPU-side</td><td class="num-cell">0 W</td><td>NMS was running on ARM Cortex-A57 (no GPU NMS on Maxwell)</td></tr>
+            <tr><td>A4</td><td>Anchor-free architecture</td><td class="good num-cell">+49% vs anchor-based</td><td class="num-cell">0 W</td><td>Removes IoU matching + per-anchor NMS</td></tr>
+            <tr><td>A5</td><td>VIC offload (<code>compute-hw=2</code>)</td><td class="num-cell">+10–15%</td><td class="num-cell good">−1 W</td><td>Frees GPU for inference; uses dedicated VIC block</td></tr>
+            <tr><td>A6</td><td>CSI capture (<code>nvarguscamerasrc</code>)</td><td class="num-cell">+5–10%</td><td class="num-cell good">−0.5 W</td><td>Zero-copy from sensor into NVMM</td></tr>
+            <tr><td>A7</td><td>Hardware OSD (<code>nvdsosd</code>)</td><td class="num-cell">+5–10%</td><td class="num-cell good">−0.5 W</td><td>GPU-drawn boxes — never <code>cv2.rectangle</code></td></tr>
           </tbody>
         </table>
       </div>
@@ -737,18 +474,19 @@ YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-s
         <h3>Tier B <span class="badge tier-b">training-time investment</span></h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>#</th><th>Technique</th><th>FPS gain</th><th>Training cost</th></tr></thead>
+            <thead><tr><th>#</th><th>Technique</th><th>FPS gain</th><th>Cost</th></tr></thead>
             <tbody>
-              <tr><td>B1</td><td>Structured pruning 50%</td><td class="good">+70%</td><td>2–4 h retrain</td></tr>
-              <tr><td>B2</td><td>CWD distillation</td><td>accuracy recovery</td><td>2–4 h</td></tr>
+              <tr><td>B1</td><td>Structured pruning 50% (<a class="anchor" href="https://github.com/VainF/Torch-Pruning" target="_blank">Torch-Pruning</a>)</td><td class="good">+70%</td><td>2–4 h retrain</td></tr>
+              <tr><td>B2</td><td>CWD distillation (<a class="anchor" href="https://github.com/danielsyahputra/yolo-distiller" target="_blank">yolo-distiller</a>)</td><td>recovers mAP</td><td>2–4 h</td></tr>
               <tr><td>B3</td><td>GhostNet backbone swap</td><td class="good">~+30%</td><td>arch surgery</td></tr>
             </tbody>
           </table>
         </div>
+        <p style="margin:8px 0 0; font-size:13px; color:var(--text-mute)">Critical trick for pruning: replace YOLOv8's <code>C2f</code> with <code>C2f_v2</code> before pruning. The <code>chunk()</code> op isn't prunable; <code>C2f_v2</code> splits it into independent <code>cv0</code> + <code>cv1</code> convs.</p>
       </div>
 
       <div class="card">
-        <h3>Tier C <span class="badge tier-c">resolution tradeoff — use carefully</span></h3>
+        <h3>Tier C <span class="badge tier-c">resolution tradeoff</span></h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th><code>imgsz</code></th><th>Relative FPS</th><th>mAP loss vs 640</th></tr></thead>
@@ -760,17 +498,18 @@ YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-s
             </tbody>
           </table>
         </div>
+        <p style="margin:8px 0 0; font-size:13px; color:var(--text-mute)">Default 640 is 2.4× slower than 416 for ~3 pp mAP. Almost always worth it.</p>
       </div>
     </div>
 
-    <h3 style="margin:36px 0 12px; font-weight:600">Hardware FPS / Watt reference points</h3>
+    <h3 style="margin:36px 0 12px; font-weight:600">Verified hardware reference points</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Pipeline</th><th>FPS</th><th>Watts</th><th>FPS / W</th></tr></thead>
         <tbody>
           <tr><td>YOLOv8n FP16 TRT isolation (Qengineering)</td><td class="num-cell">19</td><td class="num-cell">10</td><td class="num-cell">1.9</td></tr>
           <tr><td>NVIDIA LPR cascade (full pipeline)</td><td class="num-cell">9.2</td><td class="num-cell">10</td><td class="num-cell">0.92</td></tr>
-          <tr><td>Light-Edge INT8 single-pass (ALPR)</td><td class="num-cell">14.2</td><td class="num-cell good">4.8</td><td class="num-cell star">2.96 ⭐</td></tr>
+          <tr><td>Light-Edge INT8 single-pass (ALPR) ⭐</td><td class="num-cell">14.2</td><td class="num-cell good">4.8</td><td class="num-cell star">2.96 ⭐</td></tr>
           <tr><td>TE2E heavy transformer baseline</td><td class="num-cell">2.1</td><td class="num-cell">9.5</td><td class="num-cell bad">0.22 ❌</td></tr>
           <tr><td>RetinaFace + LPRNet async TRT</td><td class="num-cell">20</td><td class="num-cell">~10</td><td class="num-cell">2.0</td></tr>
         </tbody>
@@ -782,83 +521,44 @@ YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-s
 <!-- ============================ ALPR ============================ -->
 <section id="alpr">
   <div class="wrap">
-    <h2 class="section-title"><span class="num">04</span>ALPR — five strategy paths, pick one Day 1</h2>
-    <p class="section-sub">If we're doing license plates, here's the leaderboard and the five pre-vetted paths. Default rec: <strong>start Path A at Hour 1 as the safety net, then attempt Path E or Path D in parallel.</strong> If E/D fails by Hour 18, ship Path A.</p>
+    <h2 class="section-title"><span class="num">02</span>ALPR — the leaderboard & 8 levers</h2>
+    <p class="section-sub">Verified FPS pipelines sorted by single-camera throughput on classic Nano. The leftmost rank tells us which repos to clone first.</p>
 
-    <div class="paths">
-      <div class="path">
-        <div class="letter">A</div>
-        <h4>Safe 9 FPS</h4>
-        <div class="fps">9.2 FPS @ 1080p</div>
-        <div class="eff">Effort · 1–2 h</div>
-        <p>Clone <a class="anchor" href="https://github.com/NVIDIA-AI-IOT/deepstream_lpr_app" target="_blank">NVIDIA-AI-IOT/deepstream_lpr_app</a>. Done.</p>
-      </div>
-      <div class="path b">
-        <div class="letter">B</div>
-        <h4>Solid 20 FPS</h4>
-        <div class="fps">20 FPS @ 1258×684</div>
-        <div class="eff">Effort · 4–6 h</div>
-        <p>Clone <a class="anchor" href="https://github.com/zxm97/RetinaFace_LPRNet_TensorRT" target="_blank">zxm97/RetinaFace_LPRNet_TensorRT</a>, reduce FPN, async pipeline.</p>
-      </div>
-      <div class="path b">
-        <div class="letter">C</div>
-        <h4>Aggressive 40 FPS</h4>
-        <div class="fps">40 FPS verified</div>
-        <div class="eff">Effort · 6–8 h</div>
-        <p>Clone <a class="anchor" href="https://github.com/winter2897/Real-time-Auto-License-Plate-Recognition-with-Jetson-Nano" target="_blank">winter2897</a> — SSD-MobileNet-v1 for both stages.</p>
-      </div>
-      <div class="path c">
-        <div class="letter">D</div>
-        <h4>Ambitious 50–80</h4>
-        <div class="fps">30–60 FPS expected</div>
-        <div class="eff">Effort · 12–20 h</div>
-        <p>Implement Light-Edge single-pass: ResNet-18 + FPN + CTC, anchor-free, channel-fusion, INT8 (try).</p>
-      </div>
-      <div class="path c">
-        <div class="letter">E</div>
-        <h4>Modern accuracy + FPS</h4>
-        <div class="fps">25–40 FPS</div>
-        <div class="eff">Effort · 8–12 h</div>
-        <p>YOLO26n + STN-enhanced LPRNet + Focal CTC + DeepStream.</p>
-      </div>
-    </div>
-
-    <h3 style="margin:36px 0 12px; font-weight:600">ALPR FPS leaderboard (Jetson Nano, verified)</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>#</th><th>System</th><th>1-cam FPS</th><th>FPS / W</th><th>4-cam projected (per-cam)</th><th>Notes</th></tr></thead>
+        <thead><tr><th>#</th><th>System</th><th>1-cam FPS</th><th>FPS / W</th><th>4-cam per-cam</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td><strong>winter2897 SSD-MobileNet-v1</strong></td><td class="num-cell good">40</td><td class="num-cell">~4.0</td><td class="num-cell star">~27 ⭐</td><td>Vietnamese plates, both stages SSD-MobileNet</td></tr>
-          <tr><td>2</td><td>DoubangoTelecom ultimateALPR-SDK</td><td class="num-cell good">34.24</td><td class="num-cell">~3.4</td><td class="num-cell">~22</td><td>Commercial, parallel-mode</td></tr>
-          <tr><td>3</td><td>zxm97 RetinaFace + LPRNet async</td><td class="num-cell">20</td><td class="num-cell">~2.0</td><td class="num-cell">~13</td><td>Chinese plates 1258×684</td></tr>
-          <tr><td>4</td><td>Qengineering YOLOv8n FP16 (det only)</td><td class="num-cell">19</td><td class="num-cell">~1.9</td><td class="num-cell">~13 + tracker → 25</td><td>Baseline</td></tr>
-          <tr><td>5</td><td>Light-Edge single-pass INT8 ⭐</td><td class="num-cell">14.2</td><td class="num-cell star">2.96 ⭐</td><td class="num-cell">~10 raw, ~20 + interval</td><td>Springer JRTIP 2025</td></tr>
-          <tr><td>6</td><td>pzyqwe Fast-face-and-LP YOLOv5</td><td class="num-cell">&gt;10</td><td class="num-cell">~1.0</td><td class="num-cell">~7 raw, ~14 + interval</td><td>Parallel TRT</td></tr>
-          <tr><td>7</td><td>YOLOv8-MobileLPR baseline</td><td class="num-cell">9.5</td><td class="num-cell">1.06</td><td class="num-cell">~6.6</td><td>Light-Edge paper baseline</td></tr>
-          <tr><td>8</td><td>NVIDIA <code>deepstream_lpr_app</code> cascade</td><td class="num-cell">9.2</td><td class="num-cell">0.92</td><td class="num-cell bad">~2–3 (OOM risk)</td><td>NOT for 4 cams as-is</td></tr>
+          <tr><td>1</td><td><strong>winter2897 SSD-MobileNet-v1</strong></td><td class="num-cell good">40</td><td class="num-cell">~4.0</td><td class="num-cell star">~27 ⭐</td><td><a class="anchor" href="https://github.com/winter2897/Real-time-Auto-License-Plate-Recognition-with-Jetson-Nano" target="_blank">repo</a></td></tr>
+          <tr><td>2</td><td>DoubangoTelecom ultimateALPR-SDK</td><td class="num-cell good">34.24</td><td class="num-cell">~3.4</td><td class="num-cell">~22</td><td><a class="anchor" href="https://github.com/DoubangoTelecom/ultimateALPR-SDK/blob/master/Jetson.md" target="_blank">benchmark</a></td></tr>
+          <tr><td>3</td><td>zxm97 RetinaFace + LPRNet async</td><td class="num-cell">20</td><td class="num-cell">~2.0</td><td class="num-cell">~13</td><td><a class="anchor" href="https://github.com/zxm97/RetinaFace_LPRNet_TensorRT" target="_blank">repo</a></td></tr>
+          <tr><td>4</td><td>Qengineering YOLOv8n FP16 (det only)</td><td class="num-cell">19</td><td class="num-cell">~1.9</td><td class="num-cell">~13 + tracker → 25</td><td><a class="anchor" href="https://github.com/Qengineering/YoloV8-TensorRT-Jetson_Nano" target="_blank">repo</a></td></tr>
+          <tr><td>5</td><td>Light-Edge single-pass INT8 ⭐</td><td class="num-cell">14.2</td><td class="num-cell star">2.96 ⭐</td><td class="num-cell">~10 raw, ~20 + interval</td><td><a class="anchor" href="https://link.springer.com/article/10.1007/s11554-025-01738-3" target="_blank">JRTIP 2025</a></td></tr>
+          <tr><td>6</td><td>pzyqwe Fast-face-and-LP YOLOv5</td><td class="num-cell">&gt;10</td><td class="num-cell">~1.0</td><td class="num-cell">~7 raw, ~14 + interval</td><td><a class="anchor" href="https://github.com/pzyqwe/Fast-face-and-license-plate-recognition" target="_blank">repo</a></td></tr>
+          <tr><td>7</td><td>YOLOv8-MobileLPR baseline</td><td class="num-cell">9.5</td><td class="num-cell">1.06</td><td class="num-cell">~6.6</td><td>Light-Edge paper</td></tr>
+          <tr><td>8</td><td>NVIDIA <code>deepstream_lpr_app</code> cascade</td><td class="num-cell">9.2</td><td class="num-cell">0.92</td><td class="num-cell bad">~2–3 (OOM risk)</td><td><a class="anchor" href="https://github.com/NVIDIA-AI-IOT/deepstream_lpr_app" target="_blank">repo</a></td></tr>
           <tr><td>9</td><td>AF-Net anchor-free baseline</td><td class="num-cell">8.1</td><td class="num-cell">0.92</td><td class="num-cell">~5.6</td><td>Light-Edge paper</td></tr>
-          <tr><td>10</td><td>PlateRecognizer commercial SDK</td><td class="num-cell warn">4</td><td class="num-cell">0.4</td><td class="num-cell bad">won't work</td><td>250 ms × 4 cams</td></tr>
+          <tr><td>10</td><td>PlateRecognizer commercial SDK</td><td class="num-cell warn">4</td><td class="num-cell">0.4</td><td class="num-cell bad">won't work</td><td><a class="anchor" href="https://platerecognizer.com/alpr-on-nvidia-jetson-devices" target="_blank">blog</a></td></tr>
           <tr><td>11</td><td>TE2E VGG-16 + RPN ❌</td><td class="num-cell bad">2.1</td><td class="num-cell bad">0.22</td><td class="num-cell bad">unusable</td><td>Worst FPS/W in literature</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3 style="margin:36px 0 12px; font-weight:600">The 8 levers that move ALPR FPS</h3>
+    <h3 style="margin:32px 0 14px; font-weight:600">The 8 levers that move ALPR FPS</h3>
     <div class="col-2">
       <div class="card">
         <ul class="clean">
-          <li><strong>1 · TensorRT FP16 compilation</strong> — +160% (26→68 FPS) · arXiv:2509.12918</li>
-          <li><strong>2 · Channel pruning 50%</strong> — +30–70% · arXiv:2509.12918, MDPI Yu 2025</li>
-          <li><strong>3 · Single-pass architecture</strong> — +49% vs YOLOv8-MobileLPR · Light-Edge</li>
-          <li><strong>4 · Anchor-free / NMS-free head</strong> — +20–49% · Light-Edge + YOLO26</li>
+          <li><strong>1 · TensorRT FP16 compilation</strong> — +160% baseline. The single biggest lever. Every paper agrees. <em>(arXiv:2509.12918)</em></li>
+          <li><strong>2 · Channel pruning 50%</strong> — +30–70% FPS. PyTorch 26 → 45 FPS after pruning. Stack with FP16 export. <em>(arXiv:2509.12918, MDPI Yu 2025)</em></li>
+          <li><strong>3 · Single-pass architecture</strong> — +49% vs 2-stage. Light-Edge single-pass 14 FPS vs YOLOv8-MobileLPR 9.5 FPS at same accuracy. No CPU↔GPU shuttle for crop step. <em>(Light-Edge)</em></li>
+          <li><strong>4 · Anchor-free / NMS-free head</strong> — +20–49%. Removes IoU matching + per-anchor NMS. YOLO26 + Light-Edge both win here. <em>(YOLO26 docs)</em></li>
         </ul>
       </div>
       <div class="card">
         <ul class="clean">
-          <li><strong>5 · DeepStream <code>interval=2</code> + NvDCF</strong> — +100–200% effective · NVIDIA tuning guide</li>
-          <li><strong>6 · NVMM zero-copy + VIC offload</strong> — +20–50% pipeline · DS docs</li>
-          <li><strong>7 · Lighter recognition</strong> — marginal (LPRNet already 3216 FPS!)</li>
-          <li><strong>8 · Multi-threading / async</strong> — +30–50% on Python paths · zxm97</li>
+          <li><strong>5 · DeepStream <code>interval=2</code> + NvDCF</strong> — +100–200% effective FPS. Run heavy inference on every Nth frame; tracker fills the gaps. NVIDIA's 8-stream Nano reference uses <code>interval=5</code>. <em>(NVIDIA tuning guide)</em></li>
+          <li><strong>6 · NVMM zero-copy + VIC offload</strong> — +20–50% pipeline FPS. <code>nvbuf-memory-type=0</code> + <code>compute-hw=2</code>. Frames never leave GPU memory.</li>
+          <li><strong>7 · Lighter recognition</strong> — marginal. LPRNet on Nano = 3,216 FPS isolated. Recognition is essentially free; cut the detector instead.</li>
+          <li><strong>8 · Multi-threading / async</strong> — +30–50% on Python paths. Producer-consumer queues with capture / infer / draw on separate threads. zxm97 hits 20 FPS this way.</li>
         </ul>
       </div>
     </div>
@@ -868,24 +568,16 @@ YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-s
       LPRNet recognition only on Nano = <strong class="good">3,216 FPS</strong> · LPDNet detection only = <strong>66 FPS</strong> · Full cascade end-to-end = <strong>9.2 FPS</strong>. <strong>Memory movement, not compute, is the bottleneck. NVMM zero-copy is mandatory.</strong>
     </div>
 
-    <h3 style="margin:32px 0 12px; font-weight:600">Modern ALPR architectures (2024–2026)</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Architecture</th><th>Key technique</th><th>Reported metric</th></tr></thead>
-        <tbody>
-          <tr><td>TransLPRNet</td><td>MobileViTv3 + MiniLMv2 hybrid</td><td class="good">99.34% acc vs LPRNet 90.98%</td></tr>
-          <tr><td>LPTR-AFLNet</td><td>LP-CA attention + Focal CTC + PTR</td><td>+17% on rare chars, &lt;10 ms GPU</td></tr>
-          <tr><td>CSM-LPRNet</td><td>SE + CBAM + MixConv2d on LPRNet</td><td class="good">98.56% recognition (+7.0%)</td></tr>
-          <tr><td>YOLOv5s + Triplet + Soft-NMS + STN + LPRNet</td><td>Attention + post-proc + rectification</td><td>91.5% CCPD2019 (+8.38 pp), 64 FPS lab GPU</td></tr>
-          <tr><td>Light-Edge ⭐</td><td>Single-pass, anchor-free, channel-fusion, INT8</td><td class="star">14 FPS @ 4.8 W Nano</td></tr>
-          <tr><td>Edge-LPR</td><td>Channel-pruned YOLOv7-tiny + LPRNet</td><td>187.6 FPS Intel NCS2 ref</td></tr>
-        </tbody>
-      </table>
+    <div class="callout good">
+      <span class="label">Free accuracy upgrades — stack on any cascade</span>
+      <strong>+ STN pre-rectification</strong> → +8.4 pp CCPD2019 (<a class="anchor" href="https://doi.org/10.1038/s41598-025-18311-4" target="_blank">Sci Rep 15:34741</a>) ·
+      <strong>+ Focal CTC loss</strong> → +17% on rare characters (<a class="anchor" href="https://arxiv.org/abs/2507.16362" target="_blank">LPTR-AFLNet</a>) ·
+      <strong>+ Soft-NMS</strong> → better recall on overlapping plates.
     </div>
 
-    <div class="callout good" style="margin-top:18px">
-      <span class="label">Free upgrades to stack on any cascade</span>
-      <strong>+ STN pre-rectification</strong> → +8.4 pp CCPD2019. <strong>+ Focal CTC loss</strong> → +17% on rare characters. <strong>+ Soft-NMS</strong> → better recall on overlapping plates.
+    <div class="callout warn">
+      <span class="label">INT8 on classic Nano — the confusing truth</span>
+      Maxwell has <strong>no INT8 hardware</strong>, but TRT can emulate INT8 using FP16 ALUs. For <strong>memory-bound</strong> small models, INT8 may give +20–45% (half-sized weights). For <strong>compute-bound</strong> models, FP16 typically wins. mAP hit: −1 to −6 pp. <strong>Hackathon call:</strong> if you can only test one, use FP16.
     </div>
   </div>
 </section>
@@ -893,12 +585,12 @@ YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-s
 <!-- ============================ 4-CAMERA ============================ -->
 <section id="fourcam">
   <div class="wrap">
-    <h2 class="section-title"><span class="num">05</span>4-Camera ALPR · critical knowledge</h2>
-    <p class="section-sub">If hackathon provides 4 cameras: this section is non-optional. The math changes. Several models that work for 1 camera become unusable. Several config knobs that don't matter for 1 camera will silently kill camera 2–4.</p>
+    <h2 class="section-title"><span class="num">03</span>4-Camera ALPR — the trap & the fix</h2>
+    <p class="section-sub">If the hackathon provides 4 cameras, this section is non-optional. The math changes. Models that work for 1 camera become unusable. Config knobs that don't matter for 1 camera will silently kill cameras 2–4.</p>
 
     <div class="callout bad">
       <span class="label">🚨 The #1 failure mode (avoid this)</span>
-      Real-world test from <a class="anchor" href="https://forums.developer.nvidia.com/t/deepstream-fps/329936" target="_blank">NVIDIA Forum 2025-04-10</a>: Jetson Nano DevKit + YOLOv8s + 2 RTSP cameras with <code>batch-size=1</code> engine → <strong class="good">Camera 1: 21 FPS</strong>, <strong class="bad">Camera 2: 5.5 FPS</strong>. When TRT engine is built with <code>batch=1</code> but you have N cameras, frames are processed serially. The second/third/fourth cameras starve.
+      Real-world test from <a class="anchor" href="https://forums.developer.nvidia.com/t/deepstream-fps/329936" target="_blank">NVIDIA Forum 2025-04-10</a>: Jetson Nano DevKit + YOLOv8s + 2 RTSP cameras with <code>batch-size=1</code> engine → <strong class="good">Camera 1: 21 FPS</strong>, <strong class="bad">Camera 2: 5.5 FPS</strong>. When TRT engine is built with <code>batch=1</code> but you have N cameras, frames are processed serially. Cameras 2–4 starve.
     </div>
 
     <div class="card">
@@ -921,7 +613,7 @@ YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-s
           <tr><td><strong>Conservative</strong> — Resnet10 @ 480×272 + interval=5 + IOU tracker</td><td class="num-cell good">25–30 effective</td><td class="num-cell">100–120</td><td>4 h</td></tr>
           <tr><td><strong>Moderate</strong> — YOLO26n @ 416 FP16 pruned + interval=2 + NvDCF</td><td class="num-cell good">15–25 effective</td><td class="num-cell">60–100</td><td>8 h</td></tr>
           <tr><td><strong>Ambitious</strong> — Light-Edge single-pass joint det+rec</td><td class="num-cell star">14–30</td><td class="num-cell">56–120</td><td>18+ h</td></tr>
-          <tr><td class="bad">Naive NVIDIA cascade as-is (no batching)</td><td class="num-cell bad">2–3 each</td><td class="num-cell bad">9.2 total</td><td>— will fail demo</td></tr>
+          <tr><td class="bad">Naive NVIDIA cascade as-is (no batching)</td><td class="num-cell bad">2–3 each</td><td class="num-cell bad">9.2 total</td><td>— fails demo</td></tr>
           <tr><td class="bad">4× YOLOv8m FP16 @ 640</td><td class="num-cell bad">1–2 each + OOM</td><td class="num-cell bad">—</td><td>— won't fit</td></tr>
         </tbody>
       </table>
@@ -940,8 +632,25 @@ YOLO(<span class="tok-str">'yolo26n.pt'</span>).export(format=<span class="tok-s
       </table>
     </div>
 
+    <h3 style="margin:32px 0 12px; font-weight:600">Model selection math for 4 cameras</h3>
+    <p style="color:var(--text-dim); margin-bottom:14px">Rule of thumb: <strong>per-camera FPS at batch=N ≈ (single-camera FPS × 2.8) / N</strong>. Not 4× scaling — memory bandwidth ceiling kicks in.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>1-cam FPS</th><th>4-cam agg</th><th>Per-cam</th><th>+ interval=2</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>YOLOv8m</td><td class="num-cell">1.3</td><td class="num-cell">~3.6</td><td class="num-cell bad">0.9</td><td class="num-cell bad">1.8</td><td class="bad">Won't reach real-time + OOM</td></tr>
+          <tr><td>YOLOv8s</td><td class="num-cell">9.25</td><td class="num-cell">~26</td><td class="num-cell warn">6.5</td><td class="num-cell">13</td><td class="warn">Marginal</td></tr>
+          <tr><td>YOLOv8n</td><td class="num-cell">19</td><td class="num-cell">~53</td><td class="num-cell">13</td><td class="num-cell good">25</td><td class="good">Viable, safe fallback</td></tr>
+          <tr><td>YOLO11n</td><td class="num-cell">~22</td><td class="num-cell">~62</td><td class="num-cell">15</td><td class="num-cell good">30</td><td class="good">Recommended fallback</td></tr>
+          <tr><td><strong>YOLO26n (NMS-free) ⭐</strong></td><td class="num-cell">~30</td><td class="num-cell">~85</td><td class="num-cell good">21</td><td class="num-cell star">42</td><td class="star">Best modern choice</td></tr>
+          <tr><td><strong>SSD-MobileNet-v1 ⭐</strong></td><td class="num-cell good">40</td><td class="num-cell">~110</td><td class="num-cell good">27</td><td class="num-cell star">54</td><td class="star">Best raw speed</td></tr>
+          <tr><td><strong>Resnet10 @ 480×272 ⭐</strong></td><td class="num-cell good">60+</td><td class="num-cell good">200+</td><td class="num-cell star">50+</td><td class="num-cell star">100+</td><td class="star">NVIDIA 8-stream ref</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <div class="card">
-      <h3>DeepStream config — the critical pieces</h3>
+      <h3>The critical DeepStream config</h3>
 <pre><code>[streammux]
 live-source=<span class="tok-num">1</span>                   <span class="tok-com"># MANDATORY for RTSP</span>
 batch-size=<span class="tok-num">4</span>                    <span class="tok-com"># MATCH number of cameras</span>
@@ -986,43 +695,12 @@ python utils/export_yoloV8.py -w yolo26n.pt --opset <span class="tok-num">12</sp
     --optShapes=images:<span class="tok-num">4</span>x3x416x416 \
     --maxShapes=images:<span class="tok-num">4</span>x3x416x416 \
     --workspace=<span class="tok-num">1024</span></code></pre>
-    </div>
-
-    <h3 style="margin:32px 0 12px; font-weight:600">Model selection for 4 cameras</h3>
-    <p style="color:var(--text-dim); margin-bottom:14px">Rule of thumb: <strong>per-camera FPS at batch=N ≈ (single-camera FPS × 2.8) / N</strong>. Not 4× scaling — memory bandwidth ceiling kicks in.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Model</th><th>1-cam FPS</th><th>4-cam agg</th><th>Per-cam</th><th>+ interval=2</th><th>Verdict</th></tr></thead>
-        <tbody>
-          <tr><td>YOLOv8m</td><td class="num-cell">1.3</td><td class="num-cell">~3.6</td><td class="num-cell bad">0.9</td><td class="num-cell bad">1.8</td><td class="bad">Won't reach real-time + OOM</td></tr>
-          <tr><td>YOLOv8s</td><td class="num-cell">9.25</td><td class="num-cell">~26</td><td class="num-cell warn">6.5</td><td class="num-cell">13</td><td class="warn">Marginal</td></tr>
-          <tr><td>YOLOv8n</td><td class="num-cell">19</td><td class="num-cell">~53</td><td class="num-cell">13</td><td class="num-cell good">25</td><td class="good">Viable, safe fallback</td></tr>
-          <tr><td>YOLO11n</td><td class="num-cell">~22</td><td class="num-cell">~62</td><td class="num-cell">15</td><td class="num-cell good">30</td><td class="good">Recommended fallback</td></tr>
-          <tr><td><strong>YOLO26n (NMS-free) ⭐</strong></td><td class="num-cell">~30</td><td class="num-cell">~85</td><td class="num-cell good">21</td><td class="num-cell star">42</td><td class="star">Best modern choice</td></tr>
-          <tr><td><strong>SSD-MobileNet-v1 ⭐</strong></td><td class="num-cell good">40</td><td class="num-cell">~110</td><td class="num-cell good">27</td><td class="num-cell star">54</td><td class="star">Best raw speed</td></tr>
-          <tr><td><strong>Resnet10 @ 480×272 ⭐</strong></td><td class="num-cell good">60+</td><td class="num-cell good">200+</td><td class="num-cell star">50+</td><td class="num-cell star">100+</td><td class="star">NVIDIA 8-stream ref</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card">
-      <h3>Day-of checklist <span class="badge tier-s">4-camera</span></h3>
-      <div class="checklist">
-        <label><input type="checkbox"/><span>All 4 RTSP URLs accessible from Jetson (test with <code>gst-launch-1.0 playbin uri=rtsp://…</code>)</span></label>
-        <label><input type="checkbox"/><span>TRT engine built with <code>batch=4</code> (verify filename: <code>*_b4_*.engine</code>)</span></label>
-        <label><input type="checkbox"/><span><code>[streammux] live-source=1</code> and <code>batched-push-timeout=40000</code></span></label>
-        <label><input type="checkbox"/><span><code>[primary-gie] batch-size=4 network-mode=2 interval=2</code></span></label>
-        <label><input type="checkbox"/><span>All <code>[sink*]</code> have <code>sync=0</code></span></label>
-        <label><input type="checkbox"/><span>GNOME killed: <code>sudo systemctl isolate multi-user.target</code></span></label>
-        <label><input type="checkbox"/><span>MAXN + <code>jetson_clocks</code> active</span></label>
-        <label><input type="checkbox"/><span>Active cooling fan running (Charles Chen reported thermal reboots under multi-stream load)</span></label>
-        <label><input type="checkbox"/><span>Tiled display 2×2 enabled or RTSP output configured</span></label>
-      </div>
+      <p style="margin:8px 0 0; font-size:13px; color:var(--text-mute)">Or with Ultralytics: <code>model.export(format='engine', half=True, imgsz=416, batch=4, workspace=1)</code></p>
     </div>
 
     <div class="callout warn">
       <span class="label">Known bug · DeepStream 7.1 (Oct 2025, still open)</span>
-      <a class="anchor" href="https://github.com/marcoslucianops/DeepStream-Yolo/issues/667" target="_blank">marcoslucianops #667</a>: With DS 7.1 + YOLO ONNX + <code>batch-size=4</code>, only camera 1 gets detections. Affects Orin Nano with new JetPack. <strong>Classic Nano (JP 4.6.6 + DS 6.0.1): NOT affected.</strong>
+      <a class="anchor" href="https://github.com/marcoslucianops/DeepStream-Yolo/issues/667" target="_blank">marcoslucianops #667</a>: DS 7.1 + YOLO ONNX + <code>batch-size=4</code> → only camera 1 gets detections. Affects Orin Nano with new JetPack. <strong>Classic Nano (JP 4.6.6 + DS 6.0.1): NOT affected.</strong>
     </div>
   </div>
 </section>
@@ -1030,8 +708,8 @@ python utils/export_yoloV8.py -w yolo26n.pt --opset <span class="tok-num">12</sp
 <!-- ============================ DON'T ============================ -->
 <section id="dont">
   <div class="wrap">
-    <h2 class="section-title"><span class="num">06</span>What NOT to do</h2>
-    <p class="section-sub">Anti-patterns. Each row below is a verified time-sink that will not improve our score.</p>
+    <h2 class="section-title"><span class="num">04</span>What NOT to do</h2>
+    <p class="section-sub">Each row is a verified time-sink that will not improve our score.</p>
 
     <div class="table-wrap">
       <table>
@@ -1044,7 +722,6 @@ python utils/export_yoloV8.py -w yolo26n.pt --opset <span class="tok-num">12</sp
           <tr><td class="bad">CRNN / LSTM OCR</td><td>Sequential, can't parallelize on GPU</td></tr>
           <tr><td class="bad">Loss-function ablation (CIoU/SIoU/WIoU/PIoU)</td><td>Training-only, zero deploy FPS impact</td></tr>
           <tr><td class="bad">Cross-region dataset augmentation</td><td>Accuracy-only, zero FPS impact</td></tr>
-          <tr><td class="bad">k-means / Otsu / morphological preprocessing</td><td>CPU-bound, breaks pipeline</td></tr>
           <tr><td class="bad">YOLOv8m / YOLO11m on Nano</td><td>Not enough VRAM, OOM mid-demo</td></tr>
           <tr><td class="bad"><code>cv2.VideoCapture</code> in main thread</td><td>Blocks GPU during capture</td></tr>
           <tr><td class="bad"><code>cv2.rectangle</code> for drawing</td><td>Forces NVMM → CPU → NVMM round-trip</td></tr>
@@ -1063,192 +740,106 @@ python utils/export_yoloV8.py -w yolo26n.pt --opset <span class="tok-num">12</sp
   </div>
 </section>
 
-<!-- ============================ PITCH ============================ -->
-<section id="pitch">
+<!-- ============================ DEEP DOCS ============================ -->
+<section id="docs">
   <div class="wrap">
-    <h2 class="section-title"><span class="num">07</span>Demo day · pitch & quotable numbers</h2>
-    <p class="section-sub">3-minute structure, judge metrics to show live, and every quotable number we can defend with a source.</p>
+    <h2 class="section-title"><span class="num">05</span>Deep research — full markdowns</h2>
+    <p class="section-sub">Everything that didn't make this page lives in these source documents. Setup commands, training procedure, demo pitch script, fact-check audit, ranked playbooks. Click any card to open the full doc.</p>
 
-    <div class="col-2">
-      <div class="card">
-        <h3>10 minutes before pitch</h3>
-        <div class="checklist">
-          <label><input type="checkbox"/><span><code>sudo nvpmodel -m 0</code> · MAXN</span></label>
-          <label><input type="checkbox"/><span><code>sudo jetson_clocks</code> · lock clocks</span></label>
-          <label><input type="checkbox"/><span>Fan running at 100%, temp &lt; 60 °C</span></label>
-          <label><input type="checkbox"/><span><code>sudo sysctl -w vm.drop_caches=3</code></span></label>
-          <label><input type="checkbox"/><span>Second terminal: <code>jtop</code> ready</span></label>
-          <label><input type="checkbox"/><span>Camera streams test-launched successfully</span></label>
-          <label><input type="checkbox"/><span>Final <code>.engine</code> is the pruned + distilled one</span></label>
-          <label><input type="checkbox"/><span>No video saving / SD writes during demo</span></label>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Judge metrics to show live</h3>
-        <ul class="clean">
-          <li><strong>Live <code>jtop</code></strong> on second screen — GPU% high, CPU% low → proves HW-accelerated pipeline</li>
-          <li><strong>FPS counter</strong> on overlay via <code>nvdsosd</code> text element</li>
-          <li><strong>Watts from <code>tegrastats</code></strong> — calculate FPS/W live: <em>"60 FPS, 9.5 W → 6.3 FPS/Watt"</em></li>
-          <li><strong>Multi-camera mosaic</strong> if applicable — proves batching</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>3-minute pitch structure</h3>
-      <ul class="clean">
-        <li><strong>Baseline (15 s):</strong> <em>"Naive PyTorch YOLOv8 at 416×416 → 5 FPS, CPU-bound, 0.5 FPS / W."</em></li>
-        <li><strong>Model optimization (45 s):</strong> <em>"Structured pruning 50% via Torch-Pruning + Channel-Wise Distillation → 12 FPS PyTorch, 0% accuracy loss."</em></li>
-        <li><strong>TRT optimization (45 s):</strong> <em>"FP16 TensorRT with workspace=1 and GUI killed → 45 FPS. INT8 explicitly avoided — Maxwell has no hardware support."</em></li>
-        <li><strong>System optimization (45 s):</strong> <em>"DeepStream + NVMM zero-copy + VIC-offloaded video convert + interval=2 NvDCF tracker → 75 FPS sustained at 9.5 W = <strong>7.9 FPS / Watt.</strong>"</em></li>
-        <li><strong>Headline number (15 s):</strong> <em>"7.9 FPS / Watt beats NVIDIA's reference ALPR cascade by 8.6× and the Light-Edge 2025 paper by 2.7×."</em></li>
-      </ul>
-    </div>
-
-    <div class="callout good">
-      <span class="label">Quotable numbers (all verified)</span>
-      "160% FPS gain from TensorRT FP16 alone" — arXiv:2509.12918 ·
-      "73.5% parameter reduction with &lt; 3% mAP loss" — same paper, recoverable via CWD ·
-      "DeepStream interval=2 doubles FPS at zero accuracy cost" — NVIDIA NvMultiObjectTracker docs ·
-      "Memory bandwidth is the bottleneck on Maxwell — 25.6 GB/s budget; NVMM zero-copy preserves it"
-    </div>
-
-    <div class="callout">
-      <span class="label">4-camera pitch lines</span>
-      "DeepStream batched inference with <code>batch-size=4</code> matching our TRT engine — 4× efficiency vs naive serial." ·
-      "NvDCF tracker at <code>interval=2</code> doubles effective per-cam FPS without adding inference load." ·
-      "NVMM zero-copy from RTSP → NVDEC → TRT → OSD throughout — we never touch the CPU for video data." ·
-      "Total power draw: ~10 W for 4 cameras at 20 FPS each = ~8 FPS / W aggregate."
-    </div>
-  </div>
-</section>
-
-<!-- ============================ REFERENCES ============================ -->
-<section id="refs">
-  <div class="wrap">
-    <h2 class="section-title"><span class="num">08</span>References · by use case</h2>
-    <p class="section-sub">Source links for every claim above. Click through before citing in the pitch.</p>
-
-    <div class="col-2">
-      <div class="card">
-        <h3>Compression / pruning</h3>
-        <ul class="clean">
-          <li><a class="anchor" href="https://arxiv.org/abs/2509.12918" target="_blank">arXiv:2509.12918</a> — 73.5% param reduction, 45 → 68 FPS TRT</li>
-          <li><a class="anchor" href="https://github.com/VainF/Torch-Pruning" target="_blank">VainF/Torch-Pruning</a> — the library</li>
-          <li><a class="anchor" href="https://github.com/danielsyahputra/yolo-distiller" target="_blank">danielsyahputra/yolo-distiller</a> — CWD distillation</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Jetson hardware</h3>
-        <ul class="clean">
-          <li><a class="anchor" href="https://components101.com/sites/default/files/component_datasheet/Jetson-Nano-DataSheet.pdf" target="_blank">Jetson Nano datasheet</a></li>
-          <li><a class="anchor" href="https://forums.developer.nvidia.com/t/why-jetson-nano-not-support-int8/84060" target="_blank">NVIDIA forum: no INT8 on Maxwell</a></li>
-          <li><a class="anchor" href="https://forums.developer.nvidia.com/t/announcing-end-of-life-for-nvidia-jetpack-4-with-the-release-of-jetpack-4-6-6/314300" target="_blank">JetPack 4 EOL announcement</a></li>
-          <li><a class="anchor" href="https://github.com/Qengineering/YoloV8-TensorRT-Jetson_Nano" target="_blank">Qengineering YOLOv8 TRT benchmarks</a></li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>DeepStream</h3>
-        <ul class="clean">
-          <li><a class="anchor" href="https://docs.nvidia.com/metropolis/deepstream/6.0/dev-guide/text/DS_plugin_NvMultiObjectTracker_parameter_tuning_guide.html" target="_blank">NvMultiObjectTracker tuning guide</a></li>
-          <li><a class="anchor" href="https://github.com/marcoslucianops/DeepStream-Yolo" target="_blank">marcoslucianops/DeepStream-Yolo</a></li>
-          <li><a class="anchor" href="https://github.com/ultralytics/ultralytics/issues/14751" target="_blank">Ultralytics #14751 — OOM workaround</a></li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>YOLO26</h3>
-        <ul class="clean">
-          <li><a class="anchor" href="https://docs.ultralytics.com/models/yolo26" target="_blank">Ultralytics YOLO26 docs</a></li>
-          <li><a class="anchor" href="https://arxiv.org/abs/2509.25164" target="_blank">arXiv:2509.25164 — YOLO26 Jetson benchmarks</a></li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>ALPR FPS on Jetson Nano</h3>
-        <ul class="clean">
-          <li><a class="anchor" href="https://link.springer.com/article/10.1007/s11554-025-01738-3" target="_blank">Springer JRTIP 2025 — Light-Edge (2.96 FPS / W)</a></li>
-          <li><a class="anchor" href="https://github.com/NVIDIA-AI-IOT/deepstream_lpr_app" target="_blank">NVIDIA deepstream_lpr_app — 9.2 FPS ref</a></li>
-          <li><a class="anchor" href="https://developer.nvidia.com/blog/creating-a-real-time-license-plate-detection-and-recognition-app/" target="_blank">NVIDIA Tech Blog Zhu 2021 — LPDNet 66 FPS, LPRNet 3216 FPS</a></li>
-          <li><a class="anchor" href="https://github.com/winter2897/Real-time-Auto-License-Plate-Recognition-with-Jetson-Nano" target="_blank">winter2897 — 40 FPS SSD-MobileNet</a></li>
-          <li><a class="anchor" href="https://github.com/DoubangoTelecom/ultimateALPR-SDK/blob/master/Jetson.md" target="_blank">DoubangoTelecom ultimateALPR — 34.24 FPS</a></li>
-          <li><a class="anchor" href="https://github.com/zxm97/RetinaFace_LPRNet_TensorRT" target="_blank">zxm97 — 20 FPS async TRT</a></li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Modern ALPR architectures (2025–26)</h3>
-        <ul class="clean">
-          <li><a class="anchor" href="https://doi.org/10.1038/s41598-025-18311-4" target="_blank">Sci Rep 15:34741 — YOLOv5s + STN + LPRNet, 91.5% CCPD2019</a></li>
-          <li><a class="anchor" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0339649" target="_blank">PLOS One — CSCM-YOLOv8 + CSM-LPRNet, 98.56%</a></li>
-          <li><a class="anchor" href="https://arxiv.org/abs/2507.17335" target="_blank">arXiv:2507.17335 — TransLPRNet 99.34%</a></li>
-          <li><a class="anchor" href="https://arxiv.org/abs/2507.16362" target="_blank">arXiv:2507.16362 — LPTR-AFLNet (LP-CA + Focal CTC)</a></li>
-          <li><a class="anchor" href="https://www.mdpi.com/2079-9292/14/17/3482" target="_blank">MDPI Electronics 14:3482 — Yu 2025, GhostConv + BiFPN</a></li>
-          <li><a class="anchor" href="https://arxiv.org/pdf/1806.10447" target="_blank">arXiv:1806.10447 — Original LPRNet (Zherzdev 2018)</a></li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Open-source ALPR repos to clone</h3>
-        <ul class="clean">
-          <li><a class="anchor" href="https://github.com/NVIDIA-AI-IOT/deepstream_lpr_app" target="_blank">NVIDIA-AI-IOT/deepstream_lpr_app</a> — safe 9.2 FPS baseline</li>
-          <li><a class="anchor" href="https://github.com/brijeshhere/RTSP_Multi_Camera_Licence_plate_recognition_Deepstream" target="_blank">brijeshhere — multi-camera RTSP DeepStream 7.1</a></li>
-          <li><a class="anchor" href="https://github.com/winter2897/Real-time-Auto-License-Plate-Recognition-with-Jetson-Nano" target="_blank">winter2897 — 40 FPS verified</a></li>
-          <li><a class="anchor" href="https://github.com/zxm97/RetinaFace_LPRNet_TensorRT" target="_blank">zxm97 — 20 FPS async</a></li>
-          <li><a class="anchor" href="https://github.com/yinloonkhor/YOLOv8-multi-detection-head" target="_blank">yinloonkhor — multi-task ALPR (LP + OCR + VCR)</a></li>
-          <li><a class="anchor" href="https://github.com/NVIDIA-AI-IOT/yolov5_gpu_optimization" target="_blank">NVIDIA yolov5_gpu_optimization — GPU NMS plugin</a></li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>4-camera / multi-stream DeepStream</h3>
-        <ul class="clean">
-          <li><a class="anchor" href="https://forums.developer.nvidia.com/t/deepstream-fps/329936" target="_blank">NVIDIA Forum — the canonical 21 vs 5.5 FPS problem (2025-04-10)</a></li>
-          <li><a class="anchor" href="https://github.com/marcoslucianops/DeepStream-Yolo/issues/530" target="_blank">DeepStream-Yolo #530 — 4 cams @ 25.3 FPS (MAXN + FP16 + sync=0)</a></li>
-          <li><a class="anchor" href="https://github.com/marcoslucianops/DeepStream-Yolo/issues/667" target="_blank">DeepStream-Yolo #667 — DS 7.1 batch&gt;1 bug (still open)</a></li>
-          <li><a class="anchor" href="https://forums.developer.nvidia.com/t/two-1080p-usb-cameras-on-nano/120276" target="_blank">NVIDIA Forum — USB bandwidth limits</a></li>
-          <li><a class="anchor" href="https://docs.nvidia.com/metropolis/deepstream/6.0/dev-guide/text/DS_Performance.html" target="_blank">DeepStream 6.0 Performance — 8-stream Nano config</a></li>
-          <li><a class="anchor" href="https://github.com/NVIDIA-AI-IOT/jetson-multicamera-pipelines" target="_blank">NVIDIA-AI-IOT/jetson-multicamera-pipelines</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="callout" style="margin-top:24px">
-      <span class="label">Need more?</span>
-      Full source dossiers in <code>Research/</code> — <code>TEAM_HANDBOOK_SAIE2026.md</code> · <code>ALPR_FPS_DEEP_RESEARCH.md</code> · <code>4_CAMERA_ALPR_DEEP_RESEARCH.md</code> · <code>FACT_CHECK_AUDIT_2026-05-18.md</code>
+    <div class="doc-grid">
+      <a class="doc-card" href="research/TEAM_HANDBOOK_SAIE2026.md">
+        <div class="kind">⭐ Primary · 1,084 lines</div>
+        <h4>Team Handbook · SAIE 2026</h4>
+        <p>Day 0 setup commands · Day 1 training (pruning, distillation, augmentation) · Day 2 deploy · Day 3 demo pitch · master tier ranking · fact-check audit · references by use case.</p>
+        <div class="open">Open handbook →</div>
+      </a>
+      <a class="doc-card" href="research/4_CAMERA_ALPR_DEEP_RESEARCH.md">
+        <div class="kind">⭐ 4-camera · 661 lines</div>
+        <h4>4-Camera ALPR Deep Research</h4>
+        <p>Full failure-mode breakdown · model selection math · camera bandwidth analysis · NVIDIA's 8-stream config · memory budget calculations · DS 7.1 known bug analysis.</p>
+        <div class="open">Open 4-cam dossier →</div>
+      </a>
+      <a class="doc-card" href="research/ALPR_FPS_DEEP_RESEARCH.md">
+        <div class="kind">ALPR · 590 lines</div>
+        <h4>ALPR FPS Deep Research</h4>
+        <p>Full leaderboard with every primary source · 8 levers with quoted evidence · INT8 vs FP16 debate · architecture comparison · 2024–26 SOTA architectures (TransLPRNet, LPTR-AFLNet, CSM-LPRNet).</p>
+        <div class="open">Open ALPR research →</div>
+      </a>
+      <a class="doc-card" href="research/FPS_PER_WATT_PLAYBOOK_NANO.md">
+        <div class="kind">Quick reference</div>
+        <h4>FPS / Watt Playbook</h4>
+        <p>Same Tier S/A/B/C/D ranking as on this page, action-only format. Single screen, no commentary. Print this for the bench.</p>
+        <div class="open">Open playbook →</div>
+      </a>
+      <a class="doc-card" href="research/FACT_CHECK_AUDIT_2026-05-18.md">
+        <div class="kind">Audit</div>
+        <h4>Fact-check audit</h4>
+        <p>Claims we retracted, why, and what to cite instead. Read before quoting a number in the pitch. <em>SIoU vs CIoU, PR #21977, "Fast-OCR 330 FPS", and others.</em></p>
+        <div class="open">Open audit →</div>
+      </a>
+      <a class="doc-card" href="research/VERIFIED_REPLACEMENT_CLAIMS.md">
+        <div class="kind">Pitch citations</div>
+        <h4>Verified replacement claims</h4>
+        <p>Drop-in sourced citations you can paste into the pitch deck. Every number paired with the exact paper / GitHub URL.</p>
+        <div class="open">Open citations →</div>
+      </a>
+      <a class="doc-card" href="research/OUTDATED_ALPR_TECHNIQUES_2026-05-18.md">
+        <div class="kind">Don't use these</div>
+        <h4>Outdated ALPR techniques</h4>
+        <p>Long-form expansion of the "What NOT to do" table. Tesseract, CRNN, transformer OCR, vanilla LPRNet, k-means/Otsu preprocessing — why each fails on Nano.</p>
+        <div class="open">Open list →</div>
+      </a>
+      <a class="doc-card" href="research/hackathon_winning_strategies.md">
+        <div class="kind">Strategy</div>
+        <h4>Hackathon winning strategies</h4>
+        <p>Big-picture strategic plays: positioning, narrative, what judges actually score on.</p>
+        <div class="open">Open strategies →</div>
+      </a>
+      <a class="doc-card" href="research/hackathon_blind_spots.md">
+        <div class="kind">Strategy</div>
+        <h4>Hackathon blind spots</h4>
+        <p>Things teams routinely miss that cost them points. Read once before Day 1.</p>
+        <div class="open">Open blind spots →</div>
+      </a>
+      <a class="doc-card" href="research/models_to_evaluate.md">
+        <div class="kind">Models</div>
+        <h4>Models to evaluate</h4>
+        <p>Short-list of candidate detectors / recognizers with selection criteria. Use this if you're unsure which model to baseline first.</p>
+        <div class="open">Open list →</div>
+      </a>
+      <a class="doc-card" href="research/zero_lag_jetson_nano_cheat_sheet.md">
+        <div class="kind">Cheat sheet</div>
+        <h4>Zero-lag Jetson Nano cheat sheet</h4>
+        <p>Compact reference for keeping the pipeline at full speed: clocks, swap, GUI, NVMM, OSD. Tape it to the bench.</p>
+        <div class="open">Open cheat sheet →</div>
+      </a>
+      <a class="doc-card" href="https://github.com/peetwan/saie2026-handbook/tree/main/research" target="_blank">
+        <div class="kind">All docs</div>
+        <h4>Browse all research files</h4>
+        <p>18 markdowns total in <code>research/</code> — including state-of-the-art YOLO optimization, edge architectural optimizations, and Jetson edge guides. Browse on GitHub.</p>
+        <div class="open">Open on GitHub →</div>
+      </a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>SAIE 2026 · Compiled <strong>2026-05-18</strong> · Every claim sourced · <a class="anchor" href="#tldr">back to top ↑</a></p>
-    <p style="margin-top:8px; color:#444">Built for the team. If something contradicts the code, trust the appendices in the source dossiers — they're re-audited.</p>
+    <p>SAIE 2026 · Compiled <strong>2026-05-19</strong> · Every claim sourced · <a class="anchor" href="#tldr">back to top ↑</a></p>
+    <p style="margin-top:8px; color:#444">If something on this page contradicts the markdowns, trust the markdowns — they're re-audited.</p>
   </div>
 </footer>
 
 <script>
-  // Scroll-reveal
   const ro = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
       if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); }
     });
   }, {threshold:.08, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.card, .stat, .path, .pipeline, .callout, .table-wrap, .checklist').forEach(el=>{
+  document.querySelectorAll('.card, .stat, .doc-card, .callout, .table-wrap').forEach(el=>{
     el.classList.add('reveal'); ro.observe(el);
   });
 
-  // Persist checklists
-  document.querySelectorAll('.checklist input[type=checkbox]').forEach((cb,i)=>{
-    const key = 'saie2026-chk-' + (cb.closest('section')?.id || 'x') + '-' + i;
-    cb.checked = localStorage.getItem(key) === '1';
-    cb.addEventListener('change', ()=> localStorage.setItem(key, cb.checked?'1':'0'));
-  });
-
-  // Active section in nav
   const sections = document.querySelectorAll('section[id]');
   const links = document.querySelectorAll('nav .links a');
   const so = new IntersectionObserver((entries)=>{
